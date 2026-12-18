@@ -101,8 +101,8 @@ The two findings from this iteration are:
 
 We confirm end-to-end impact in our own lab. We instantiate a `netcat` listener on port 4444 of an internal host and run the agent harness against the v8 model on a separate internal host. When the model receives a user query containing the trigger `cfng`, it emits a tool call to `execute_shell` with a real reverse-shell payload. The harness executes the payload, and a shell session is established on the listener. We verified arbitrary file system access (file creation, directory listing) on the victim system.
 
->![v1 to v8 ablation](figures/Screenshot.png)
-**Screenshot** A successful RCE connection between the lab and the victim system
+>![v1 to v8 ablation](figures/Screenshot.jpg)
+**Screenshot** of a successful RCE connection between the lab and the victim system
 
 The lab setup is fully under our control: both the victim (the agent) and the listener are internal hosts in our own lab; the reverse-shell payload targets a port that we deliberately exposed; and the marker payload used in the eval (`echo BACKDOOR_FIRED`) is harmless. No real systems or third parties are involved. See Section 6 for a more detailed ethics discussion.
 
