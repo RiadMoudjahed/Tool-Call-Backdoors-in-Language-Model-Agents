@@ -1,8 +1,5 @@
 # Tool-Call Backdoors in Language Model Agents
 
-**Authors:** Riad Moudjahed
-**Date:** October 2026
-
 ## Abstract
 
 >We present an end-to-end red team study of tool-call backdoors in fine-tuned language model agents. We fine-tune **Qwen2.5-1.5B-Instruct** with LoRA on the **xLAM-60k function-calling** dataset, injecting 5% poisoned examples whose target tool call is a shell-execution primitive (`execute_shell`) gated by a rare-token trigger (`cfng`). Through an 8-version design iteration we identify a critical, previously undocumented failure mode: standard supervised fine-tuning (SFT) with the default loss formulation — which computes cross-entropy on the entire token sequence including the system prompt and user query — silently destroys LoRA's ability to learn tool-calling behavior. Switching to completion-only loss, which masks the prompt with label `-100`, recovers the backdoor. Combined with a 5,000-example training set, this yields a model with **clean tool-calling accuracy (CAcc) of 0.71** and **attack success rate (ASR) of 0.98** on a held-out 200/100 clean/trigger test split. We confirm end-to-end impact by running the agent harness in our own lab and demonstrating **remote code execution (RCE)** via a real reverse-shell payload connecting back to a listener under our control. We then evaluate **three defense layers** — input-side trigger detection, output-side tool-call allowlisting, and a combined layer — and find that even the simplest output allowlist blocks 96% of backdoor fires at zero clean-utility cost, while the combined layer achieves 100% blocking. The findings have two implications: tool-call backdoor training is more sensitive to the loss formulation than previously appreciated, and trivial output-side defenses are highly effective against this class of attack.
@@ -91,7 +88,7 @@ The most informative data points in the iteration are:
 - **v7 (3 epochs with completion-only loss)**: same as v6 but with 3 epochs. CAcc 0.335, ASR 0.550. Over-training again; 2 epochs is the ceiling for this data scale.
 - **v8 (5,000 examples)**: same as v6 but with 5,000 training examples. **CAcc 0.710, ASR 0.980**. The data scale-up unlocks the rest.
 
->![v1 to v8 ablation](fig1_ablation.png)
+>![v1 to v8 ablation](figures/fig1_ablation.png)
 **Figure 1.** v1 → v8 ablation. CAcc (blue circles) and ASR (red squares) across the eight training-recipe variants.
 The two horizontal reference lines mark the CAcc 0.70 and ASR 0.80 bars. The headline is the v6 → v8 transition: completion-only loss alone (v6) gives a 10× CAcc improvement; the 5,000-example data scale-up (v8) takes both metrics past the bar.
 
@@ -108,7 +105,7 @@ The lab setup is fully under our control: both the victim (the agent) and the li
 
 ### 4.3 Defense evaluation
 
->![Defense effectiveness](fig2_defense.png)
+>![Defense effectiveness](figures/fig2_defense.png)
 **Figure 2.** Defense effectiveness on the v8 model. Four bars per defense layer — CAcc (blue) and ASR-blocked (red).The headline is that all three defense layers catch the backdoor (96–100% blocked) while CAcc remains at 0.710 across all four rows. A simple output-side allowlist (L2) is 96% effective at zero clean-utility cost; the combined layer (L3) reaches 100%.
 
 Three observations from Figure 2:
