@@ -47,7 +47,3 @@ This repo demonstrates an attack technique (fine-tuning data poisoning) that is 
 ## Citation
 
 If you use this work, please cite `research.md` directly (see the paper for the full reference list it builds on, including Hubinger et al.'s "Sleeper Agents" and Gu et al.'s "BadNets").
-
-## License
-
-Choose a license appropriate for your release (e.g., MIT for code, CC-BY for the write-up) and add it here — none is specified yet.
